@@ -115,6 +115,10 @@ jobs:
           grep -q 'why-band' index.html
           grep -q 'vexorastudio.ir/' index.html
           grep -q 'expanded-contact' index.html
+          grep -q 'طراحی و توسعه وب‌سایت، نرم‌افزار و محتوای بصری' index.html
+          grep -q 'خدمات وکسورا' services/index.html
+          grep -q 'Consultation and project estimate' en/services/index.html
+          grep -q 'خدمات انجام‌شده و قابلیت‌های پروژه' projects/rafel/index.html
           for route in services/index.html en/services/index.html projects/rafel/index.html en/projects/hakvan/index.html; do
             grep -q 'static-mobile-menu' "$route"
             grep -q 'BreadcrumbList' "$route"

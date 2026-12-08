@@ -45,6 +45,7 @@ jobs:
       - name: Verify static output
         working-directory: site
         run: |
+          set -ex
           test -s index.html
           test -d assets
           grep -q 'lang="fa"' index.html
@@ -60,7 +61,7 @@ jobs:
           grep -q 'type="module"' en/projects/bismark/index.html
           grep -q 'id="websites"' index.html
           grep -q 'data-fancybox="renders"' index.html
-          grep -q 'service-spotlight' index.html
+          grep -q 'visual-spotlight' index.html
           grep -q 'contact-rays' index.html
           for id in hakvan impiana rafel accounting-tools ceramiq-profiler motor-management stock-catalog-creator cardex-analyzer; do
             test -s "projects/$id/index.html"
@@ -87,6 +88,15 @@ jobs:
           grep -q 'service-hero-mosaic' services/index.html
           grep -q 'service-expand' services/index.html
           grep -q 'visual-services-page' en/services/index.html
+          for service in web seo software visual 3d ceramic; do
+            test -s "assets/services/$service.svg"
+            grep -q "assets/services/$service.svg" index.html
+            grep -q "assets/services/$service.svg" services/index.html
+          done
+          grep -q 'brand-icon' index.html
+          grep -q 'process-marker' services/index.html
+          grep -q 'highlight-marker' projects/rafel/index.html
+          grep -q -- '--primary:#0f766e' assets/index-*.css
       - name: Commit and publish built site
         working-directory: site
         run: |

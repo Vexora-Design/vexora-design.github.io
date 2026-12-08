@@ -1,5 +1,6 @@
 name: Rebuild VEXORA from official source
 # Build the current official source, recording the exact source revision.
+# Source pins Rollup to a published native build to avoid upstream registry errors.
 
 on:
   push:

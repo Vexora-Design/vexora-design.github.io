@@ -104,6 +104,10 @@ jobs:
           grep -q 'process-marker' services/index.html
           grep -q 'highlight-marker' projects/rafel/index.html
           grep -q 'header-cta' index.html
+          grep -q 'website-card' index.html
+          grep -q 'website-detail-button' index.html
+          grep -q 'website-live-button' index.html
+          grep -q 'website-browser-bar' index.html
           grep -q 'header-cta' services/index.html
           grep -q 'header-cta' projects/rafel/index.html
           find assets -name '*vazirmatn*woff2' -print -quit | grep -q .

@@ -106,6 +106,10 @@ jobs:
           grep -q 'header-cta' index.html
           grep -q 'website-card' index.html
           grep -q 'website-detail-button' index.html
+          if grep -Eq 'website-preview-control|website-image-count|data-fancybox="project-' index.html; then exit 1; fi
+          grep -q 'class="website-image" href="/projects/rafel/"' index.html
+          grep -q 'class="website-image" href="/projects/stock-catalog-creator/"' index.html
+          grep -q 'data-fancybox="case-rafel"' projects/rafel/index.html
           grep -q 'website-live-button' index.html
           if grep -q 'website-browser-bar' index.html; then exit 1; fi
           grep -q 'why-band' index.html

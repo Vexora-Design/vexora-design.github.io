@@ -137,6 +137,11 @@ jobs:
           grep -q 'Vazirmatn Variable' assets/index-*.css
           grep -q -- '--primary:#14213d' assets/index-*.css
           grep -q -- '--accent:#aa6209' assets/index-*.css
+          grep -q -- '--footer-bg:#1b1b1b' assets/index-*.css
+          for route in index.html services/index.html en/services/index.html projects/rafel/index.html en/projects/hakvan/index.html; do
+            test "$(grep -o 'class="footer-contact-value"' "$route" | wc -l)" -eq 4
+            grep -q 'class="footer-contact-icon"' "$route"
+          done
           for route in index.html services/index.html en/services/index.html projects/rafel/index.html en/projects/hakvan/index.html projects/accounting-tools/index.html; do
             grep -q 'class="site-footer"' "$route"
             grep -q 'instagram.com/vexorastudio.ir/' "$route"

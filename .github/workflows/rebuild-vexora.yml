@@ -107,7 +107,17 @@ jobs:
           grep -q 'website-card' index.html
           grep -q 'website-detail-button' index.html
           grep -q 'website-live-button' index.html
-          grep -q 'website-browser-bar' index.html
+          if grep -q 'website-browser-bar' index.html; then exit 1; fi
+          grep -q 'why-band' index.html
+          grep -q 'vexorastudio.ir/' index.html
+          grep -q 'expanded-contact' index.html
+          for route in services/index.html en/services/index.html projects/rafel/index.html en/projects/hakvan/index.html; do
+            grep -q 'static-mobile-menu' "$route"
+            grep -q 'BreadcrumbList' "$route"
+          done
+          grep -q 'project-hero' projects/rafel/index.html
+          grep -q 'capability-art' projects/rafel/index.html
+          for service in portal layout analytics workflow; do test -s "assets/services/$service.svg"; done
           grep -q 'software-card' index.html
           grep -q 'data-carousel-viewport' index.html
           grep -q 'data-carousel-dots' index.html

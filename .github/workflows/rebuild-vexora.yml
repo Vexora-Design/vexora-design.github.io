@@ -56,6 +56,9 @@ jobs:
           test -s en/projects/bismark/index.html
           grep -q 'id="software"' index.html
           grep -q 'name="robots"' projects/bismark/index.html
+          grep -q 'type="module"' projects/bismark/index.html
+          grep -q 'type="module"' en/projects/bismark/index.html
+          grep -q 'id="websites"' index.html
       - name: Commit and publish built site
         working-directory: site
         run: |

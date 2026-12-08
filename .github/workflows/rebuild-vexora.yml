@@ -1,6 +1,5 @@
 name: Rebuild VEXORA from official source
-# Release VEXORA 2.2 final: full-color photos, dashboard/geometry illustrations, React Bits light effects, accent CTAs; neutral grayscale theme
-# VEXORA v2.1 grayscale / original SideRays GradientBlinds GhostFibers / direct contact / clean contact CSS
+# Build the current official source, recording the exact source revision.
 
 on:
   push:
@@ -27,6 +26,9 @@ jobs:
           ref: main
           path: source
           persist-credentials: false
+      - name: Record source revision
+        working-directory: source
+        run: git rev-parse HEAD
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -58,5 +60,6 @@ jobs:
             echo "Compiled site already up-to-date."
             exit 0
           fi
-          git commit -m "Build VEXORA 2.0 from Vexora-Design/pages-source"
+          SOURCE_SHA=$(git -C ../source rev-parse HEAD)
+          git commit -m "Deploy VEXORA source ${SOURCE_SHA}"
           git push origin HEAD:main

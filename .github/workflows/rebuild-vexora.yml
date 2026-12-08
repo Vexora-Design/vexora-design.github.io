@@ -108,6 +108,11 @@ jobs:
           grep -q 'website-detail-button' index.html
           grep -q 'website-live-button' index.html
           grep -q 'website-browser-bar' index.html
+          grep -q 'software-card' index.html
+          grep -q 'data-carousel-viewport' index.html
+          grep -q 'data-carousel-dots' index.html
+          grep -q 'data-carousel-viewport' projects/rafel/index.html
+          grep -q 'data-carousel-dots' projects/accounting-tools/index.html
           grep -q 'header-cta' services/index.html
           grep -q 'header-cta' projects/rafel/index.html
           find assets -name '*vazirmatn*woff2' -print -quit | grep -q .

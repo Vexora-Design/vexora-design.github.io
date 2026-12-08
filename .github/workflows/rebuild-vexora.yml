@@ -60,6 +60,8 @@ jobs:
           grep -q 'type="module"' en/projects/bismark/index.html
           grep -q 'id="websites"' index.html
           grep -q 'data-fancybox="renders"' index.html
+          grep -q 'service-spotlight' index.html
+          grep -q 'contact-rays' index.html
       - name: Commit and publish built site
         working-directory: site
         run: |

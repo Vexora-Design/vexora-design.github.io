@@ -62,6 +62,17 @@ jobs:
           grep -q 'data-fancybox="renders"' index.html
           grep -q 'service-spotlight' index.html
           grep -q 'contact-rays' index.html
+          for id in hakvan impiana rafel accounting-tools ceramiq-profiler motor-management stock-catalog-creator cardex-analyzer; do
+            test -s "projects/$id/index.html"
+            test -s "en/projects/$id/index.html"
+          done
+          for image in hakvan-home impiana-home rafel-home rafel-catalog rafel-product accounting-dashboard accounting-invoice ceramiq-catalog motor-management stock-catalog cardex-dashboard sunset-living sunset-living-thumb retail-floor retail-floor-thumb bathroom-relief bathroom-relief-thumb marble-lounge marble-lounge-thumb outdoor-paving outdoor-paving-thumb; do
+            test -s "assets/portfolio/$image.webp"
+          done
+          grep -q 'projects/rafel/' sitemap.xml
+          grep -q 'hakvantile.com' index.html
+          grep -q 'impianatile.com' index.html
+          grep -q 'rafelco.ir' index.html
       - name: Commit and publish built site
         working-directory: site
         run: |

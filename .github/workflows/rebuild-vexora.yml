@@ -103,6 +103,11 @@ jobs:
           grep -q 'brand-icon' index.html
           grep -q 'process-marker' services/index.html
           grep -q 'highlight-marker' projects/rafel/index.html
+          grep -q 'header-cta' index.html
+          grep -q 'header-cta' services/index.html
+          grep -q 'header-cta' projects/rafel/index.html
+          find assets -name '*vazirmatn*woff2' -print -quit | grep -q .
+          grep -q 'Vazirmatn Variable' assets/index-*.css
           grep -q -- '--primary:#0f766e' assets/index-*.css
       - name: Commit and publish built site
         working-directory: site

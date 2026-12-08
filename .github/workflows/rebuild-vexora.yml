@@ -82,6 +82,11 @@ jobs:
           grep -q 'data-carousel-track' projects/rafel/index.html
           grep -q 'case-highlight' projects/rafel/index.html
           grep -q 'Online tile layout tool' en/projects/rafel/index.html
+          grep -q 'visual-service-grid' index.html
+          grep -q 'why-mosaic' index.html
+          grep -q 'service-hero-mosaic' services/index.html
+          grep -q 'service-expand' services/index.html
+          grep -q 'visual-services-page' en/services/index.html
       - name: Commit and publish built site
         working-directory: site
         run: |

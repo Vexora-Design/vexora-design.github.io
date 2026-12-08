@@ -50,6 +50,12 @@ jobs:
           grep -q 'lang="fa"' index.html
           test -f CNAME
           test -f .nojekyll
+          test -s sitemap.xml
+          test -s robots.txt
+          test -s projects/bismark/index.html
+          test -s en/projects/bismark/index.html
+          grep -q 'id="software"' index.html
+          grep -q 'name="robots"' projects/bismark/index.html
       - name: Commit and publish built site
         working-directory: site
         run: |

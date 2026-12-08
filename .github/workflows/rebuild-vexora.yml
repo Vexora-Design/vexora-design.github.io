@@ -73,6 +73,15 @@ jobs:
           grep -q 'hakvantile.com' index.html
           grep -q 'impianatile.com' index.html
           grep -q 'rafelco.ir' index.html
+          test -s services/index.html
+          test -s en/services/index.html
+          grep -q 'services/' sitemap.xml
+          grep -q 'id="seo"' services/index.html
+          grep -q 'id="ceramic"' en/services/index.html
+          grep -q 'data-carousel-track' index.html
+          grep -q 'data-carousel-track' projects/rafel/index.html
+          grep -q 'case-highlight' projects/rafel/index.html
+          grep -q 'Online tile layout tool' en/projects/rafel/index.html
       - name: Commit and publish built site
         working-directory: site
         run: |

@@ -135,7 +135,13 @@ jobs:
           grep -q 'header-cta' projects/rafel/index.html
           find assets -name '*vazirmatn*woff2' -print -quit | grep -q .
           grep -q 'Vazirmatn Variable' assets/index-*.css
-          grep -q -- '--primary:#0f766e' assets/index-*.css
+          grep -q -- '--primary:#c2410c' assets/index-*.css
+          grep -q -- '--accent:#f2a43a' assets/index-*.css
+          for route in index.html services/index.html en/services/index.html projects/rafel/index.html en/projects/hakvan/index.html projects/accounting-tools/index.html; do
+            grep -q 'class="site-footer"' "$route"
+            grep -q 'instagram.com/vexorastudio.ir/' "$route"
+          done
+          if grep -qi '#0f766e' assets/services/*.svg; then exit 1; fi
       - name: Commit and publish built site
         working-directory: site
         run: |

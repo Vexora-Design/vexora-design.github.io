@@ -141,7 +141,8 @@ jobs:
             grep -q 'class="site-footer"' "$route"
             grep -q 'instagram.com/vexorastudio.ir/' "$route"
           done
-          if grep -Eqi '#(0f766e|fca311|aa6209)' assets/services/*.svg; then exit 1; fi
+          if grep -Eqi '#(0f766e|fca311)' assets/services/*.svg; then exit 1; fi
+          for art in assets/services/*.svg; do grep -qi '#aa6209' "$art"; grep -qi '#14213d' "$art"; done
       - name: Commit and publish built site
         working-directory: site
         run: |

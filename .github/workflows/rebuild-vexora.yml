@@ -68,8 +68,10 @@ jobs:
           grep -q 'type="module"' en/projects/bismark/index.html
           grep -q 'id="websites"' index.html
           grep -q 'data-fancybox="renders"' index.html
-          grep -q 'visual-spotlight' index.html
-          grep -q 'contact-rays' index.html
+          # Validate current studio markup rather than retired decorative effects.
+          grep -q 'studio-label' index.html
+          grep -q 'visual-tile-link' index.html
+          grep -q 'contact-intro' index.html
           for id in hakvan impiana rafel accounting-tools ceramiq-profiler motor-management stock-catalog-creator cardex-analyzer; do
             test -s "projects/$id/index.html"
             test -s "en/projects/$id/index.html"
